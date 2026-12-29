@@ -11,11 +11,13 @@ workflows:
           set -eu
           export HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALL_CLEANUP=1
           command -v xcodegen || brew install xcodegen
-          if [ -f Awe-Source-v8.zip ]; then unzip -qo Awe-Source-v8.zip; fi
+          if [ -f Awe-Source-v9.zip ]; then unzip -qo Awe-Source-v9.zip; fi
           swiftc Packages/AweCore/Sources/AweCore/Net/AccountFeedOrder.swift scripts/CheckFeedOrder.swift -o /tmp/check-feed
           /tmp/check-feed
           swiftc Awe/Feed/PlaybackMode.swift Packages/AweCore/Sources/AweCore/Region/WorkStatistics.swift Awe/Feed/WheelAction.swift Awe/Feed/WorkAPI.swift Awe/Feed/TapLayout.swift scripts/CheckControls.swift -o /tmp/check-controls
           /tmp/check-controls
+          MACOSX_DEPLOYMENT_TARGET=15.0 swiftc Awe/Feed/GalleryMovie.swift scripts/CheckMovie.swift -o /tmp/check-movie
+          /tmp/check-movie
           sh scripts/build-ipa.sh
           unzip -tq build/Awe.ipa
           test -x build/derived/Build/Products/Release-iphoneos/Awe.app/Awe
