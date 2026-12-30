@@ -1,8 +1,9 @@
 {
-  "source_commit": "cf2479ba9d51dcf299f3877be4f37f70466d4e4c",
-  "zip_sha256": "8d16e0a826645f1dfda97750c906f0d2d0456f40a384f428385f547c864a0243",
-  "zip_bytes": 589927,
-  "workflow_sha256": "d9586209409f1de678a35fcf10ec7fecf7eccdc620aa4cf36ad5caa489665a34",
-  "build": 21,
-  "source_changes": "Exact source commit archived, only CURRENT_PROJECT_VERSION 19->21. All other 160 selected files byte-identical with source archive. Build 20 CRLF normalization retained."
+  "source_commit": "bca26e1b7f79a4e5fa6db877cfd8a6d788f7aab5",
+  "source_parent": "2bfa4a8ffbeaa90fc0a65213335db37e18238077",
+  "zip_sha256": "5d08ddf8fd8883c57b619de5c4c451502138c57a539902c07df46b5c2941c752",
+  "zip_bytes": 591705,
+  "workflow_sha256": "d4ca74efe0468c077c52dc5cf31c060405170f0998fbfd39f1bd0854994b89e6",
+  "build": 22,
+  "source_changes": "Exact source commit archived, only CURRENT_PROJECT_VERSION 19->22. All other 160 selected files byte-identical with source archive. Build 20 CRLF normalization retained."
 }
