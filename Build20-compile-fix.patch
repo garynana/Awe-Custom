@@ -1,0 +1,83 @@
+--- a/Awe/Feed/WatchScreen.swift
++++ b/Awe/Feed/WatchScreen.swift
+@@ -145,7 +145,7 @@
+                 if !model.posts.isEmpty {
+                     HeartLayer(hearts: hearts)
+                 }
+-                router.visibleFeed = model
++                let _ = (router.visibleFeed = model)
+             if isMain, router.stream == .nearby, Locator.shared.city == nil { CityMissing() } else { FeedPlaceholder(model: model) }
+                 if fold == nil, let post = model.current {
+                     let box = CGSize(width: width, height: full)
+@@ -183,33 +183,7 @@
+                                 .matchedTransitionSource(id: "panel", in: glass)
+                                 .transition(.blurReplace)
+                         } else {
+-                            let compact = manual && collapsedID == post.id && !isClean && !theater && phoneWidth > 0
+-                            GlassBar(post: post, model: model, isCompact: theater && !isLive, clean: clean, hasGlass: false, folded: compact, locksSpeed: locksSpeed, scrub: $scrub, burst: { hearts.pop(at: $0, size: 40) }) {
+-                                // 横着没有地方放评论
+-                                guard !theater || isLive else { return }
+-                                opened(post)
+-                                // 面板还没长出来，玻璃条就先淡掉
+-                                if post.live == nil { sheetHeight = full * Self.panelFraction }
+-                            }
+-                             .frame(width: clean?.width(post) ?? (compact ? phoneWidth : nil))
+-                            .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { if !compact && !isClean { phoneWidth = $0 } }
+-                            .allowsHitTesting(!compact)
+-                            .accessibilityHidden(compact)
+-                            .frame(width: compact ? 54 : nil, alignment: .leading)
+-                            .clipShape(.capsule)
+-                            .glassEffect(.regular, in: .capsule)
+-                            .overlay {
+-                                if compact {
+-                                    Button { collapsedID = nil } label: { Color.clear.frame(width: 54, height: 54).contentShape(.circle) }
+-                                        .buttonStyle(.plain).accessibilityLabel("展开底栏")
+-                                }
+-                            }
+-                            .frame(maxWidth: .infinity, alignment: isClean ? .center : .leading)
+-                            .animation(.smooth(duration: 0.38), value: compact)
+-                            .onChange(of: post.id) { collapsedID = nil }
+-                            .onChange(of: manual) { collapsedID = nil }
+-                            .matchedTransitionSource(id: "panel", in: glass)
+-                            .transition(.blurReplace)
++                            phoneBar(post, theater: theater, isLive: isLive, full: full)
+                         }
+                     }
+                     .animation(.smooth(duration: 0.25), value: post.id)
+@@ -540,6 +514,36 @@
+         }
+     }
+ 
++    @ViewBuilder private func phoneBar(_ post: Post, theater: Bool, isLive: Bool, full: CGFloat) -> some View {
++        let compact = manual && collapsedID == post.id && !isClean && !theater && phoneWidth > 0
++        GlassBar(post: post, model: model, isCompact: theater && !isLive, clean: clean, hasGlass: false, folded: compact, locksSpeed: locksSpeed, scrub: $scrub, burst: { hearts.pop(at: $0, size: 40) }) {
++            // 横着没有地方放评论
++            guard !theater || isLive else { return }
++            opened(post)
++            // 面板还没长出来，玻璃条就先淡掉
++            if post.live == nil { sheetHeight = full * Self.panelFraction }
++        }
++        .frame(width: clean?.width(post) ?? (compact ? phoneWidth : nil))
++        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { if !compact && !isClean { phoneWidth = $0 } }
++        .allowsHitTesting(!compact)
++        .accessibilityHidden(compact)
++        .frame(width: compact ? 54 : nil, alignment: .leading)
++        .clipShape(.capsule)
++        .glassEffect(.regular, in: .capsule)
++        .overlay {
++            if compact {
++                Button { collapsedID = nil } label: { Color.clear.frame(width: 54, height: 54).contentShape(.circle) }
++                    .buttonStyle(.plain).accessibilityLabel("展开底栏")
++            }
++        }
++        .frame(maxWidth: .infinity, alignment: isClean ? .center : .leading)
++        .animation(.smooth(duration: 0.38), value: compact)
++        .onChange(of: post.id) { collapsedID = nil }
++        .onChange(of: manual) { collapsedID = nil }
++        .matchedTransitionSource(id: "panel", in: glass)
++        .transition(.blurReplace)
++    }
++
+     private func dock(_ post: Post, isOpen: Bool, height: CGFloat) -> some View {
+         let width: CGFloat = isOpen ? Self.sideWidth : clean?.width(post) ?? 340, shape = RoundedRectangle(cornerRadius: isOpen ? 32 : 27, style: .continuous)
+         return ZStack(alignment: .topLeading) {

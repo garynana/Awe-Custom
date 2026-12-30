@@ -1,8 +1,8 @@
 {
   "source_commit": "e042f9eecb4031cbeb109c73a4017c6499c343ba",
-  "zip_sha256": "3f2e5df3ef692836954736558319b831fb79f9a2be3c527b7a0ba02caf5cca20",
-  "zip_bytes": 584818,
-  "workflow_sha256": "641d2c0ddb07cec980253ba8441347adb66386510b75bbfcbc27f82ccbe468df",
+  "zip_sha256": "0ebb9c31754bb364c2da34854bc42bd71e98f89ac7ef66149399a9a9290583a6",
+  "zip_bytes": 584827,
+  "workflow_sha256": "See CI commit 88e204f (CRLF normalization), unchanged in this patch.",
   "build": 20,
-  "source_changes": "Only CURRENT_PROJECT_VERSION 19->20; all others verified byte-identical from Git archive."
+  "source_changes": "Only CURRENT_PROJECT_VERSION 19->20; all others verified byte-identical from Git archive. Build-only mechanical WatchScreen.swift fix: bind existing Void assignment to ignore in SwiftUI ViewBuilder and extract phoneBar helper without changing logic."
 }
