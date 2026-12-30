@@ -11,7 +11,7 @@ workflows:
           set -eu
           export HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALL_CLEANUP=1
           command -v xcodegen || brew install xcodegen
-          if [ -f Awe-Source-v14.zip ]; then unzip -qo Awe-Source-v14.zip; fi
+          if [ -f Awe-Source-v15.zip ]; then unzip -qo Awe-Source-v15.zip; fi
           swiftc Packages/AweCore/Sources/AweCore/Net/AccountFeedOrder.swift scripts/CheckFeedOrder.swift -o /tmp/check-feed
           /tmp/check-feed
           swiftc Awe/Feed/PlaybackMode.swift Packages/AweCore/Sources/AweCore/Region/WorkStatistics.swift Awe/Feed/WheelAction.swift Awe/Feed/WorkAPI.swift Awe/Feed/TapLayout.swift scripts/CheckControls.swift -o /tmp/check-controls
