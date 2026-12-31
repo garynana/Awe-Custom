@@ -20,6 +20,8 @@ workflows:
           /tmp/check-controls
           swiftc Awe/Feed/PlaybackGeometry.swift scripts/CheckPlaybackGeometry.swift -o /tmp/check-playback
           /tmp/check-playback
+          swiftc Awe/Feed/CommentGalleryGeometry.swift scripts/CheckCommentGallery.swift -o /tmp/awe-comments
+          /tmp/awe-comments
           MACOSX_DEPLOYMENT_TARGET=15.0 swiftc Awe/Feed/GalleryMovie.swift scripts/CheckMovie.swift -o /tmp/check-movie
           /tmp/check-movie
           node scripts/CheckWorkBridge.cjs
