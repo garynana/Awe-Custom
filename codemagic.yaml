@@ -27,6 +27,7 @@ workflows:
           node scripts/CheckWorkBridge.cjs
           node scripts/CheckCommentMedia.cjs
           node scripts/CheckSearchBridge.cjs
+          node scripts/CheckRecommendationBridge.cjs
           # Normalize Windows CRLF for the macOS shell without changing the source archive.
           perl -pi -e 's/\r$//' scripts/build-ipa.sh
           sh scripts/build-ipa.sh
