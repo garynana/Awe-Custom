@@ -11,13 +11,29 @@ workflows:
           set -eu
           export HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALL_CLEANUP=1
           command -v xcodegen || brew install xcodegen
-          if [ -f Awe-Source-v19.zip ]; then unzip -qo Awe-Source-v19.zip; fi
+          if [ -f Awe-Source-v27.zip ]; then unzip -qo Awe-Source-v27.zip; fi
           swiftc Packages/AweCore/Sources/AweCore/Net/AccountFeedOrder.swift scripts/CheckFeedOrder.swift -o /tmp/check-feed
           /tmp/check-feed
+          swiftc Packages/AweCore/Sources/AweCore/Public/FeedPolicy.swift scripts/CheckFeedPolicy.swift -o /tmp/awe-feed-policy
+          /tmp/awe-feed-policy
           swiftc Awe/Feed/PlaybackMode.swift Packages/AweCore/Sources/AweCore/Region/WorkStatistics.swift Awe/Feed/WheelAction.swift Awe/Feed/WorkAPI.swift Awe/Feed/TapLayout.swift scripts/CheckControls.swift -o /tmp/check-controls
           /tmp/check-controls
+          swiftc Awe/Feed/PlaybackGeometry.swift scripts/CheckPlaybackGeometry.swift -o /tmp/check-playback
+          /tmp/check-playback
+          swiftc Awe/Feed/CommentGalleryGeometry.swift scripts/CheckCommentGallery.swift -o /tmp/awe-comments
+          /tmp/awe-comments
           MACOSX_DEPLOYMENT_TARGET=15.0 swiftc Awe/Feed/GalleryMovie.swift scripts/CheckMovie.swift -o /tmp/check-movie
           /tmp/check-movie
+          swiftc Awe/Search/CreatorSearch.swift scripts/CheckCreatorSearch.swift -o /tmp/check-creator
+          /tmp/check-creator
+          swiftc Packages/AweCore/Sources/AweCore/Danmaku/DYDanmakuClock.swift scripts/CheckMiniClock.swift -o /tmp/check-mini-clock
+          /tmp/check-mini-clock
+          node scripts/CheckWorkBridge.cjs
+          node scripts/CheckCommentMedia.cjs
+          node scripts/CheckSearchBridge.cjs
+          node scripts/CheckRecommendationBridge.cjs
+          # Normalize Windows CRLF for the macOS shell without changing the source archive.
+          perl -pi -e 's/\r$//' scripts/build-ipa.sh
           sh scripts/build-ipa.sh
           unzip -tq build/Awe.ipa
           test -x build/derived/Build/Products/Release-iphoneos/Awe.app/Awe

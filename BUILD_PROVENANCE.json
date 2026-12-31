@@ -1,0 +1,9 @@
+{
+  "source_commit": "af33631259ee965cd8890514a37921a864f27ed4",
+  "source_base": "02c63a4aefc7967c07bea1daaaa7e530da631caa",
+  "zip_sha256": "24709f2b0f978bed1bf45df0810c7ffa0e017e935ecda54bce82366ac96bbc99",
+  "zip_bytes": 641777,
+  "workflow_sha256": "18e98310fca5687d68d9dd97bd9d9cd2cdb08ed30cc496d1d098105dcb3ff561",
+  "build": 27,
+  "source_changes": "Exact integrated commit archive, only CURRENT_PROJECT_VERSION 19->27; 177 other selected files byte-identical. Excludes docs and GitHub workflows. Windows CRLF normalization occurs only for build shell script at CI."
+}
