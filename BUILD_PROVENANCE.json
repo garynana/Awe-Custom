@@ -1,12 +1,9 @@
 {
-  "source_commit": "02c63a4aefc7967c07bea1daaaa7e530da631caa",
-  "source_ancestors": [
-    "cde1abc",
-    "bca26e1"
-  ],
-  "zip_sha256": "e048b6336b94e811e173f3544d16b64e9883b98f6a70c96f9902d14ee6ddfc03",
-  "zip_bytes": 597608,
-  "workflow_sha256": "141dbf41187ea556181bcc845c31ff25925efcfad1a8836e07d69deb2a988ecd",
-  "build": 23,
-  "source_changes": "Exact source commit archived, only CURRENT_PROJECT_VERSION 19->23. All other 161 selected files byte-identical with source archive. Build 20 CRLF normalization retained."
+  "source_commit": "fdcd4a38bb891fc393363e0bbffb322cfd84b76b",
+  "source_base": "02c63a4aefc7967c07bea1daaaa7e530da631caa",
+  "zip_sha256": "d0dd26d35f8c2b966267695525e4fab101ed49ae48ba8f5b4bcfa5ac8000e039",
+  "zip_bytes": 618833,
+  "workflow_sha256": "b438deffd5a6efcd5d40ed5faea5c6c15d0e0918a7f88fd049e8afe7f7fc9025",
+  "build": 24,
+  "source_changes": "Exact integrated commit archive, only CURRENT_PROJECT_VERSION 19->24; 170 other selected files byte-identical. Excludes docs and GitHub workflows. Windows CRLF normalization occurs only for build shell script at CI."
 }
