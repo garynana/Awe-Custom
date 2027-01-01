@@ -1,25 +1,57 @@
 workflows:
-  awe:
-    name: Awe Custom unsigned
+  validate-upstream:
+    name: Independent upstream PR compile gate
     instance_type: mac_mini_m2
-    max_build_duration: 30
+    max_build_duration: 45
     environment:
-      xcode: "27.1"
+      xcode: "27.2"
     scripts:
-      - name: Build unsigned iOS app
+      - name: Build exact isolated features
         script: |
-          set -eu
+          set -euo pipefail
           export HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALL_CLEANUP=1
-          command -v xcodegen || brew install xcodegen
-          if [ -f Awe-Source-v19.zip ]; then unzip -qo Awe-Source-v19.zip; fi
-          swiftc Packages/AweCore/Sources/AweCore/Net/AccountFeedOrder.swift scripts/CheckFeedOrder.swift -o /tmp/check-feed
-          /tmp/check-feed
-          swiftc Awe/Feed/PlaybackMode.swift Packages/AweCore/Sources/AweCore/Region/WorkStatistics.swift Awe/Feed/WheelAction.swift Awe/Feed/WorkAPI.swift Awe/Feed/TapLayout.swift scripts/CheckControls.swift -o /tmp/check-controls
-          /tmp/check-controls
-          MACOSX_DEPLOYMENT_TARGET=15.0 swiftc Awe/Feed/GalleryMovie.swift scripts/CheckMovie.swift -o /tmp/check-movie
-          /tmp/check-movie
-          sh scripts/build-ipa.sh
-          unzip -tq build/Awe.ipa
-          test -x build/derived/Build/Products/Release-iphoneos/Awe.app/Awe
+          test -f Awe-PR-Validation.zip
+          shasum -a 256 Awe-PR-Validation.zip
+          xcodebuild -version
+          mkdir -p pr-validation-input pr-validation-results
+          unzip -qo Awe-PR-Validation.zip -d pr-validation-input
+          # Match upstream's pinned generator rather than use a floating version.
+          curl -fsSLo /tmp/pr-xcodegen.zip https://github.com/yonaskolb/XcodeGen/releases/download/2.49.1/xcodegen.zip
+          echo "85a9fc411a8d0c1679093b9cd56f6cc4d6b360758eb8a0819cc730e10730f63b  /tmp/pr-xcodegen.zip" | shasum -a 256 -c
+          unzip -qo /tmp/pr-xcodegen.zip -d /tmp/pr-xcodegen
+          export PATH="/tmp/pr-xcodegen/xcodegen/bin:/tmp/pr-xcodegen/bin:$PATH"
+          command -v xcodegen
+          xcodegen version
+          python3 - <<'PY'
+          import hashlib,json, pathlib, zipfile
+          p=pathlib.Path("pr-validation-input")
+          m=json.loads((p/"manifest.json").read_text())
+          for e in m["entries"]:
+              n=e["name"]
+              for file,key in [(p/(n+".zip"),"archive_sha256"),(p/(n+".tests.sh"),"test_script_sha256")]:
+                  assert hashlib.sha256(file.read_bytes()).hexdigest()==e[key], file
+              d=p/n
+              d.mkdir()
+              with zipfile.ZipFile(p/(n+".zip")) as z:
+                  assert z.testzip() is None
+                  z.extractall(d)
+          print("Exact source archives checked:",[(e["name"],e["source_commit"]) for e in m["entries"]])
+          PY
+          failed=0
+          root="$PWD"
+          for archive in pr-validation-input/*.zip; do
+            n=$(basename "$archive" .zip)
+            echo "=== Validating independent PR $n ==="
+            if (cd "$root/pr-validation-input/$n" && bash "$root/pr-validation-input/$n.tests.sh" && sh scripts/build-ipa.sh && unzip -tq build/Awe.ipa && test -x build/derived/Build/Products/Release-iphoneos/Awe.app/Awe) 2>&1 | tee "$root/pr-validation-results/$n.log"; then
+              echo PASS > "$root/pr-validation-results/$n.status"
+              cp "$root/pr-validation-input/$n/build/Awe.ipa" "$root/pr-validation-results/$n.ipa"
+              shasum -a 256 "$root/pr-validation-results/$n.ipa"
+            else
+              echo FAIL > "$root/pr-validation-results/$n.status"
+              failed=1
+            fi
+          done
+          cp pr-validation-input/manifest.json pr-validation-results/source-manifest.json
+          exit "$failed"
     artifacts:
-      - build/Awe.ipa
+      - pr-validation-results/**

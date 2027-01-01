@@ -1,0 +1,96 @@
+{
+  "base": "d4228afbdb6469aa86cb3a9d0da325beb28cb8e9",
+  "xcode": "27.2",
+  "created_utc": "2027-01-01T09:12:03.732125+00:00",
+  "entries": [
+    {
+      "name": "collection",
+      "source_commit": "75f4b7b1df90f03d13450eb3d9ddf12ac3ae5fd3",
+      "tree": "ad84214e8dfaab7f3accaf3dec4af3e781be09c8",
+      "archive_sha256": "307c2af94c3d6c8f2163e88876573cd3cc2d77af4a2d9eb2af31d1174a4f9f34",
+      "test_script_sha256": "9b8aff23a6b2e180e6adf7cd26848eae16387408350c05a606a1c6f614b3b69a",
+      "archive_bytes": 708292,
+      "changes": [
+        "M\tAwe/AweApp.swift",
+        "M\tAwe/Feed/FeedModel.swift",
+        "M\tAwe/Feed/FeedPager.swift",
+        "M\tAwe/Feed/GlassBar.swift",
+        "M\tAwe/Feed/WatchScreen.swift",
+        "M\tPackages/AweCore/Sources/AweCore/Bridge/DouyinBridge+Lists.swift",
+        "M\tPackages/AweCore/Sources/AweCore/Bridge/DouyinBridge.swift",
+        "M\tPackages/AweCore/Sources/AweCore/Public/AweClient.swift",
+        "M\tPackages/AweCore/Sources/AweCore/Public/Models.swift",
+        "M\tPackages/AweCore/Sources/AweCore/Public/PlayerPool.swift",
+        "A\tscripts/CheckCollectionBridge.cjs"
+      ],
+      "tests": [
+        "node scripts/CheckCollectionBridge.cjs"
+      ]
+    },
+    {
+      "name": "general-search",
+      "source_commit": "2d5d23ae54ae0e74e769a88b129bf9801e03cb40",
+      "tree": "dd604c14bb419fd2596c575ca1141af62a682ef0",
+      "archive_sha256": "f0c462680bce7ff5a8beda31c2d74f6c6ecc4569c9417f9601ef93f731fc9ba9",
+      "test_script_sha256": "b9c683a38270b084f74c4d8fe2a6d16088fcc7cb1b7e1cb0608c9921c0f8de74",
+      "archive_bytes": 707207,
+      "changes": [
+        "M\tAwe/Search/SearchScreen.swift",
+        "M\tAwe/Shared/Navigation.swift",
+        "M\tPackages/AweCore/Sources/AweCore/Bridge/DouyinBridge+Search.swift",
+        "M\tPackages/AweCore/Sources/AweCore/Public/AweClient.swift",
+        "M\tPackages/AweCore/Sources/AweCore/Public/Models.swift",
+        "A\tscripts/CheckSearchBridge.cjs"
+      ],
+      "tests": [
+        "node scripts/CheckSearchBridge.cjs"
+      ]
+    },
+    {
+      "name": "tikhub-statistics",
+      "source_commit": "6510fca1d63b8b884baacdf9ccf5edc89df69904",
+      "tree": "0d96c5364c93b930e40690c19d140850eb4b8af3",
+      "archive_sha256": "35f98fe14db6a43cfb61fc2ef7d86fdf2428788f2a055bc036b62b3bd5d871e0",
+      "test_script_sha256": "9dae90c3b0b83bfceaf7391ba7ae6074ce84731d73afe9feec3c23abcadfd96d",
+      "archive_bytes": 711747,
+      "changes": [
+        "M\tAwe/Feed/PostPanel.swift",
+        "A\tAwe/Feed/TikHubStatistics.swift",
+        "A\tAwe/Feed/WorkStatsScreen.swift",
+        "M\tAwe/Profile/SettingsScreen.swift",
+        "M\tPackages/AweCore/Sources/AweCore/Bridge/DouyinBridge.swift",
+        "M\tPackages/AweCore/Sources/AweCore/Net/FallFeed.swift",
+        "M\tPackages/AweCore/Sources/AweCore/Public/Models.swift",
+        "A\tscripts/CheckTikHubBridge.cjs",
+        "A\tscripts/CheckTikHubStatistics.swift"
+      ],
+      "tests": [
+        "swiftc Awe/Feed/TikHubStatistics.swift scripts/CheckTikHubStatistics.swift -o /tmp/check-tikhub",
+        "/tmp/check-tikhub",
+        "node scripts/CheckTikHubBridge.cjs"
+      ]
+    },
+    {
+      "name": "download-resolver",
+      "source_commit": "2e97a0f0107e6b18fcb5f383b4a176772628c038",
+      "tree": "46d363bcaa51ad2cd52559bae687e0cc489b74fa",
+      "archive_sha256": "e35a9633bcd37a96751a025b52e5f269331f7bd0ab95d8ba53d48b65a35eab3c",
+      "test_script_sha256": "0f88cece688fd377729b153ef3fd0fc499367e30ca1d16121a50dcd7b3127abc",
+      "archive_bytes": 711090,
+      "changes": [
+        "A\tAwe/Feed/DownloadResolver.swift",
+        "A\tAwe/Feed/DownloadResolverScreen.swift",
+        "M\tAwe/Feed/PostPanel.swift",
+        "M\tAwe/Profile/SettingsScreen.swift",
+        "A\tscripts/CheckDownloadResolver.swift"
+      ],
+      "tests": [
+        "MACOSX_DEPLOYMENT_TARGET=15.0 swiftc Awe/Feed/DownloadResolver.swift scripts/CheckDownloadResolver.swift -o /tmp/check-download",
+        "/tmp/check-download"
+      ]
+    }
+  ],
+  "bundle_sha256": "b563694b2d57e5153f41228e055811f925d1536a018d39e8c4ff5f5d49d3bf67",
+  "bundle_bytes": 2743355,
+  "workflow_sha256": "2451f20f92fa0b588fe096e2874243045953928f3606253940a0ce4105c0a66b"
+}
