@@ -35,6 +35,29 @@ workflows:
               with zipfile.ZipFile(p/(n+".zip")) as z:
                   assert z.testzip() is None
                   z.extractall(d)
+              # Windows checkout archives retain CRLF. Restore exact committed blob bytes
+              # (the two unchanged resources are binary/single-line and must not be altered).
+              canonical = {
+                  "collection": "92b18baf666d24499cab32e61dee0b6c8b1c29a3b5239be1af918ef61675b03c",
+                  "general-search": "e531e67db26672468ae1484a2508d8142c6513ff8735955382e7f06280598ff8",
+                  "tikhub-statistics": "f5d7edd5d4b3f583bd43cd6c816cb9250963f3b3690f46a6f07f43721342180f",
+                  "download-resolver": "cc64a4650718899e2c39c8f6842495a6aa2febcabbb8bc44d6d29d9cc9617e75",
+              }
+              paths = sorted(q for q in d.rglob("*") if q.is_file())
+              entries = []
+              for q in paths:
+                  rel = q.relative_to(d).as_posix()
+                  data = q.read_bytes()
+                  if rel not in {"Packages/AweCore/Sources/AweCore/Resources/Regions.json", "docs/icon.png"}:
+                      normalized = data.replace(b"\r\n", b"\n")
+                      if normalized != data:
+                          q.write_bytes(normalized)
+                      data = normalized
+                  sha = hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
+                  entries.append((rel, sha))
+              actual = hashlib.sha256("".join(rel+"\0"+sha+"\n" for rel, sha in sorted(entries)).encode()).hexdigest()
+              assert actual == canonical[n], (n, actual)
+              print("Canonical Git blob set verified:", n, actual)
           print("Exact source archives checked:",[(e["name"],e["source_commit"]) for e in m["entries"]])
           PY
           failed=0
