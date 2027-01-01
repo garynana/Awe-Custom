@@ -11,7 +11,7 @@ workflows:
           set -eu
           export HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALL_CLEANUP=1
           command -v xcodegen || brew install xcodegen
-          if [ -f Awe-Source-v27.zip ]; then unzip -qo Awe-Source-v27.zip; fi
+          if [ -f Awe-Source-v28.zip ]; then unzip -qo Awe-Source-v28.zip; fi
           swiftc Packages/AweCore/Sources/AweCore/Net/AccountFeedOrder.swift scripts/CheckFeedOrder.swift -o /tmp/check-feed
           /tmp/check-feed
           swiftc Packages/AweCore/Sources/AweCore/Public/FeedPolicy.swift scripts/CheckFeedPolicy.swift -o /tmp/awe-feed-policy
@@ -22,6 +22,12 @@ workflows:
           /tmp/check-playback
           swiftc Awe/Feed/CommentGalleryGeometry.swift scripts/CheckCommentGallery.swift -o /tmp/awe-comments
           /tmp/awe-comments
+          swiftc Awe/Feed/SystemPiPPlan.swift scripts/CheckSystemPiP.swift -o /tmp/check-pip28
+          /tmp/check-pip28
+          swiftc Packages/AweCore/Sources/AweCore/Media/DYPlaybackRecovery.swift scripts/CheckPlaybackRecovery.swift -o /tmp/check-recovery28
+          /tmp/check-recovery28
+          swiftc Awe/Feed/CommentSlide.swift Awe/Feed/CommentGalleryGeometry.swift scripts/CheckMixedComments.swift -o /tmp/check-mixed28
+          /tmp/check-mixed28
           MACOSX_DEPLOYMENT_TARGET=15.0 swiftc Awe/Feed/GalleryMovie.swift scripts/CheckMovie.swift -o /tmp/check-movie
           /tmp/check-movie
           swiftc Awe/Search/CreatorSearch.swift scripts/CheckCreatorSearch.swift -o /tmp/check-creator
